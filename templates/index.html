@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>{{ t['hero_title_1'] }} <br> <span class="gradient-text">{{ t['hero_title_2'] }}</span></h1>
+        <p>{{ t['hero_desc'] }}</p>
+    </div>
+</section>
+
+<section class="app-interface glass-panel">
+    <div class="input-group">
+        <label for="restriction-input">
+            <ion-icon name="warning-outline"></ion-icon> {{ t['lbl_restrictions'] }}
+        </label>
+        <div class="custom-select-wrapper">
+            <select id="restriction-input">
+                <option value="" disabled selected>{{ t['opt_select'] }}</option>
+                <option value="None">{{ t['opt_none'] }}</option>
+                <option value="Lactose Intolerant">{{ t['opt_lactose'] }}</option>
+                <option value="Gluten Free">{{ t['opt_gluten'] }}</option>
+                <option value="Vegan">{{ t['opt_vegan'] }}</option>
+                <option value="Vegetarian">{{ t['opt_vegetarian'] }}</option>
+                <option value="Nut Free">{{ t['opt_nutfree'] }}</option>
+            </select>
+        </div>
+        <small>{{ t['help_select'] }}</small>
+    </div>
+
+    <div class="input-group">
+        <label for="ingredients-input">
+            <ion-icon name="basket-outline"></ion-icon> {{ t['lbl_pantry'] }}
+        </label>
+        <textarea id="ingredients-input" rows="3" placeholder="{{ t['ph_pantry'] }}"></textarea>
+    </div>
+
+    <button id="get-recipes-btn" class="glow-button">
+        <span class="btn-text">{{ t['btn_inspire'] }}</span>
+        <ion-icon name="sparkles-outline"></ion-icon>
+    </button>
+</section>
+
+<section id="results-section" class="results-grid">
+    <!-- Results will be injected here via JS -->
+</section>
+
+<div id="loading-spinner" class="spinner-overlay hidden">
+    <div class="spinner"></div>
+</div>
+
+<!-- Warning Modal -->
+<div id="warning-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="modal-icon">
+            <ion-icon name="alert-circle"></ion-icon>
+        </div>
+        <h3>{{ t['alert_conflict'] }}</h3>
+        <p id="warning-message">You cannot consume this ingredient.</p>
+        <button id="close-modal-btn" class="glow-button warning-btn">{{ t['btn_got_it'] }}</button>
+    </div>
+</div>
+
+<!-- Inject Translations for JS -->
+<script>
+    window.langData = {
+        msg_no_recipes: "{{ t['msg_no_recipes'] }}",
+        msg_try_adjust: "{{ t['msg_try_adjust'] }}",
+        card_ingredients: "{{ t['card_ingredients'] }}",
+        card_instructions: "{{ t['card_instructions'] }}",
+        btn_read_more: "{{ t['btn_read_more'] }}",
+        val_empty: "{{ t['val_empty'] }}",
+        val_conflict_msg: '{{ t["val_conflict_msg"] | replace("\'", "\\\'") | safe }}',
+        err_generic: "{{ t['err_generic'] }}"
+    };
+</script>
+
+<!-- Recipe Detail Modal -->
+<!-- Recipe Detail Modal -->
+<div id="recipe-modal" class="modal-overlay hidden">
+    <div class="modal-content recipe-modal-content">
+        <button id="save-recipe-btn" title="Save Recipe"
+            style="position: absolute; top: 1rem; right: 4rem; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #ff6b6b; transition: transform 0.2s;">
+            <ion-icon name="heart-outline"></ion-icon>
+        </button>
+        <button id="close-recipe-modal-btn" class="close-icon-btn">
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+        <h3 id="modal-recipe-title">Recipe Title</h3>
+
+        <div class="modal-scroll-area">
+            <h4>{{ t['modal_ingredients'] }}</h4>
+            <ul id="modal-recipe-ingredients" class="ingredient-list"></ul>
+
+            <h4>{{ t['modal_instructions'] }}</h4>
+            <div id="modal-recipe-instructions" class="instruction-text"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
